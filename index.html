@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>hisFit</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="side-rail" aria-label="Primary">
+        <a class="brand-mark" href="#stylist" aria-label="hisFit home">hF</a>
+        <nav class="rail-nav">
+          <a href="#stylist" title="Stylist">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 4h10l-2 4 2 4H7l2-4-2-4Z"></path>
+              <path d="M9 12v8h6v-8"></path>
+            </svg>
+            <span>Fit</span>
+          </a>
+          <a href="#closet" title="Closet">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 6h14"></path>
+              <path d="M8 6v14"></path>
+              <path d="M16 6v14"></path>
+              <path d="M4 20h16"></path>
+            </svg>
+            <span>Rack</span>
+          </a>
+          <a href="#planner" title="Packing">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+              <rect x="5" y="7" width="14" height="14" rx="2"></rect>
+              <path d="M9 11h6"></path>
+            </svg>
+            <span>Pack</span>
+          </a>
+          <a href="#insights" title="Stats">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 19V9"></path>
+              <path d="M12 19V5"></path>
+              <path d="M19 19v-7"></path>
+              <path d="M4 19h16"></path>
+            </svg>
+            <span>Stats</span>
+          </a>
+        </nav>
+      </aside>
+
+      <main class="page">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">MENSWEAR STYLIST MVP</p>
+            <h1>hisFit</h1>
+          </div>
+          <div class="metric-strip" aria-label="Closet summary">
+            <div>
+              <strong id="metricItems">0</strong>
+              <span>Items</span>
+            </div>
+            <div>
+              <strong id="metricLooks">0</strong>
+              <span>Looks</span>
+            </div>
+            <div>
+              <strong id="metricWorn">0</strong>
+              <span>Worn</span>
+            </div>
+          </div>
+        </header>
+
+        <section id="stylist" class="stylist-band" aria-labelledby="stylistTitle">
+          <div class="scenario-panel">
+            <div class="kicker-row">
+              <p class="section-kicker">Ask the stylist</p>
+              <span class="ai-tag">AI</span>
+            </div>
+            <h2 id="stylistTitle">Build the right fit for the room.</h2>
+            <form id="stylistForm" class="form-grid">
+              <label class="wide">
+                <span>Scenario</span>
+                <textarea id="scenarioInput" rows="4">Date night outside in Austin, warm evening, casual but sharp</textarea>
+              </label>
+              <label>
+                <span>Occasion</span>
+                <select id="occasionInput">
+                  <option value="date">Date</option>
+                  <option value="networking">Networking</option>
+                  <option value="work">Work</option>
+                  <option value="wedding">Wedding</option>
+                  <option value="travel">Travel</option>
+                  <option value="casual">Casual</option>
+                  <option value="training">Training</option>
+                </select>
+              </label>
+              <label>
+                <span>Venue</span>
+                <select id="venueInput">
+                  <option value="outdoor">Outdoor</option>
+                  <option value="restaurant">Restaurant</option>
+                  <option value="office">Office</option>
+                  <option value="bar">Bar</option>
+                  <option value="event">Event</option>
+                  <option value="travel">Travel</option>
+                </select>
+              </label>
+              <label>
+                <span>Time</span>
+                <select id="timeInput">
+                  <option value="evening">Evening</option>
+                  <option value="morning">Morning</option>
+                  <option value="afternoon">Afternoon</option>
+                  <option value="night">Night</option>
+                </select>
+              </label>
+              <label>
+                <span>Temp</span>
+                <input id="tempInput" type="number" min="-10" max="120" value="78">
+              </label>
+              <label>
+                <span>Weather</span>
+                <select id="weatherInput">
+                  <option value="clear">Clear</option>
+                  <option value="hot">Hot</option>
+                  <option value="rain">Rain</option>
+                  <option value="cold">Cold</option>
+                  <option value="wind">Wind</option>
+                </select>
+              </label>
+              <div class="button-row wide">
+                <button class="primary-action" type="submit">Generate look</button>
+                <button id="shuffleLook" class="ghost-action" type="button">Shuffle</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="outfit-panel" aria-live="polite">
+            <div class="panel-heading">
+              <div>
+                <p class="section-kicker">Recommendation</p>
+                <h2>Current fit</h2>
+              </div>
+              <span id="confidencePill" class="pill">Ready</span>
+            </div>
+            <div id="outfitSlots" class="outfit-slots"></div>
+            <div id="outfitReason" class="reason-box">
+              Add a few closet items or use the demo rack, then generate a look.
+            </div>
+            <div class="button-row">
+              <button id="nailedLook" class="secondary-action" type="button" disabled>Nailed it</button>
+              <button id="anotherLook" class="ghost-action" type="button">Give me another option</button>
+              <button id="shareLook" class="ghost-action" type="button" disabled>Share</button>
+            </div>
+            <p id="shareStatus" class="share-status" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <section class="capture-band" id="closet" aria-labelledby="closetTitle">
+          <div class="capture-form">
+            <div class="panel-heading">
+              <div>
+                <p class="section-kicker">Digital closet</p>
+                <h2 id="closetTitle">Add a piece</h2>
+              </div>
+              <button id="loadDemo" class="ghost-action small" type="button">Reset demo</button>
+            </div>
+
+            <form id="itemForm" class="item-form">
+              <div id="dropZone" class="drop-zone" role="button" tabindex="0" aria-label="Upload clothing image">
+                <input id="itemImage" type="file" accept="image/*">
+                <div id="imagePreview" class="preview-empty">
+                  <span>Upload photo</span>
+                </div>
+              </div>
+              <div class="form-grid compact">
+                <label>
+                  <span>Name</span>
+                  <input id="itemName" type="text" placeholder="Navy polo">
+                </label>
+                <label class="wide">
+                  <span>Shopping link</span>
+                  <input id="itemLink" type="url" placeholder="https://store.com/navy-polo">
+                </label>
+                <button class="primary-action wide" type="submit">Add item</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="closet-visual">
+            <img src="assets/mens-capsule-wardrobe.png" alt="Men's capsule wardrobe flat lay">
+          </div>
+        </section>
+
+        <section class="rack-band" aria-labelledby="rackTitle">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">Rack</p>
+              <h2 id="rackTitle">Closet inventory</h2>
+            </div>
+            <div class="rack-tools">
+              <input id="searchInput" type="search" placeholder="Search closet">
+            </div>
+          </div>
+          <div id="closetGrid" class="closet-grid"></div>
+        </section>
+
+        <section id="planner" class="planner-band" aria-labelledby="plannerTitle">
+          <div>
+            <p class="section-kicker">Packing</p>
+            <h2 id="plannerTitle">Capsule for the trip</h2>
+          </div>
+          <form id="packForm" class="pack-form">
+            <label>
+              <span>Days</span>
+              <input id="packDays" type="number" min="1" max="14" value="4">
+            </label>
+            <label class="wide">
+              <span>Trip brief</span>
+              <textarea id="packBrief" rows="2">Four day business trip with dinners and one casual afternoon</textarea>
+            </label>
+            <button class="primary-action" type="submit">Build capsule</button>
+          </form>
+          <div id="packOutput" class="pack-output"></div>
+        </section>
+
+        <section id="insights" class="insights-band" aria-labelledby="insightsTitle">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">Rotation</p>
+              <h2 id="insightsTitle">Closet signals</h2>
+            </div>
+          </div>
+          <div id="insightGrid" class="insight-grid"></div>
+          <div id="savedLooks" class="saved-looks"></div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="editDialog">
+      <form id="editForm" method="dialog">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">Edit</p>
+            <h2>Closet item</h2>
+          </div>
+          <button class="icon-action" value="cancel" aria-label="Close dialog" type="submit">x</button>
+        </div>
+        <input id="editId" type="hidden">
+        <label>
+          <span>Name</span>
+          <input id="editName" type="text" required>
+        </label>
+        <label>
+          <span>Shopping link</span>
+          <input id="editLink" type="url">
+        </label>
+        <div class="button-row">
+          <button class="primary-action" value="save" type="submit">Save item</button>
+          <button id="deleteItem" class="danger-action" value="delete" type="button">Delete</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
